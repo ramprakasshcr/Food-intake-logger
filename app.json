@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Food Intake Logger",
+    "slug": "food-intake-logger",
+    "version": "1.0.0",
+    "description": "Track your daily food intake, calories, and weight for athletes and health-conscious users.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.foodintakelogger.app"
+    },
+    "android": {
+      "package": "com.foodintakelogger.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
