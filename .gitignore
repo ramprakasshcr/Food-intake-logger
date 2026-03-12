@@ -36,6 +36,21 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# generated native folders
-/ios
-/android
+# Native build artifacts (native folders are committed for bare workflow)
+# Uncomment below if you want to exclude native folders again:
+# /ios
+# /android
+
+# Android build output
+android/app/build/
+android/.gradle/
+android/build/
+
+# iOS build output
+ios/build/
+ios/Pods/
+ios/DerivedData/
+
+# EAS signing files (never commit these)
+*.keystore
+google-play-key.json
