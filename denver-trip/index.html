@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denver Colorado · August 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* === Reset & Base === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:      #0a1628;
+            --bg2:     #0e1f38;
+            --card:    #132035;
+            --card2:   #1a2a40;
+            --border:  #1e3555;
+            --gold:    #d4a84b;
+            --gold-lt: #e8c87a;
+            --coral:   #e05c7a;
+            --blue:    #5da0d0;
+            --green:   #3a7a5a;
+            --white:   #eef2f7;
+            --muted:   #6a8aaa;
+            --dim:     #3a5570;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        a { color: var(--blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { background: var(--card2); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+
+        /* === Navigation === */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(10,22,40,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo span { color: var(--white); }
+
+        .nav-links {
+            display: flex;
+            gap: 2px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--white);
+            background: var(--card);
+            text-decoration: none;
+        }
+
+        .nav-right { display: flex; align-items: center; gap: 10px; }
+
+        .countdown-badge {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .btn-icon {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 12px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+            line-height: 1;
+        }
+        .btn-icon:hover { color: var(--white); border-color: var(--blue); }
+
+        /* === Hero === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 24px 60px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 30%, #1a3a5c 0%, #0a1628 65%);
+        }
+
+        .hero-stars {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.7) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 8%,  rgba(255,255,255,.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 52% 14%, rgba(255,255,255,.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 72% 6%,  rgba(255,255,255,.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 88% 22%, rgba(255,255,255,.5) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 22% 32%, rgba(255,255,255,.3) 0%, transparent 100%),
+                radial-gradient(1px 1px at 63% 28%, rgba(255,255,255,.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 42% 5%,  rgba(255,255,255,.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 80% 38%, rgba(255,255,255,.3) 0%, transparent 100%);
+        }
+
+        .hero-mountains {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 300px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(72px, 14vw, 160px);
+            font-weight: 700;
+            letter-spacing: 6px;
+            color: var(--white);
+            line-height: 0.9;
+            text-shadow: 0 0 80px rgba(93,160,208,.35);
+        }
+
+        .hero-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(36px, 6vw, 72px);
+            color: var(--coral);
+            line-height: 1;
+            margin-top: -6px;
+        }
+
+        .hero-tagline {
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .hero-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .chip {
+            background: rgba(19,32,53,.8);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: .5px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--dim);
+            font-size: 22px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50%      { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* === Layout === */
+        .page-section {
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 36px;
+        }
+
+        /* === Stats Bar === */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 130px;
+            padding: 24px 20px;
+            border-right: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-item:last-child { border-right: none; }
+
+        .stat-value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* === Cards === */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .card:hover {
+            border-color: var(--blue);
+            box-shadow: 0 0 24px rgba(93,160,208,.1);
+        }
+
+        /* === Badges === */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 100px;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+        .badge-confirmed { background: rgba(58,122,90,.2);  color: #5dbb8a; border: 1px solid rgba(58,122,90,.4); }
+        .badge-available { background: rgba(93,160,208,.15); color: var(--blue); border: 1px solid rgba(93,160,208,.3); }
+        .badge-pending   { background: rgba(212,168,75,.15); color: var(--gold); border: 1px solid rgba(212,168,75,.3); }
+        .badge-warning   { background: rgba(224,92,122,.15); color: var(--coral); border: 1px solid rgba(224,92,122,.3); }
+
+        /* === Hotels === */
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .hotel-card {
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .hotel-card.confirmed { border-color: #3a7a5a; }
+        .hotel-card.available { border-color: var(--dim); }
+
+        .hotel-head {
+            padding: 20px 24px;
+            background: var(--card2);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .hotel-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+        }
+        .hotel-addr { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+        .hotel-body { padding: 24px; }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .dl { }
+        .dt {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .dd {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .dd.price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            color: var(--gold);
+        }
+        .dd.small { font-size: 13px; font-weight: 500; }
+        .dd.green  { color: #5dbb8a; }
+
+        .hotel-note {
+            font-size: 12px;
+            color: var(--muted);
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .perks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .perk {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* === Flights === */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 28px;
+            background: var(--card);
+            padding: 4px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+
+        .tab {
+            padding: 8px 22px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .tab.active { background: var(--blue); color: var(--white); }
+        .tab:hover:not(.active) { color: var(--white); background: var(--card2); }
+
+        .flights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 16px;
+        }
+
+        .flight-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .flight-card:hover { border-color: #2a4a70; box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+
+        .fc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .traveler-row { display: flex; align-items: center; gap: 12px; }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .traveler-name  { font-weight: 600; font-size: 16px; }
+        .traveler-route { font-size: 12px; color: var(--muted); }
+
+        .flight-route {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .airport {
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+        }
+        .ftime { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+        .route-mid {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .route-line {
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+            position: relative;
+        }
+        .route-line::after {
+            content: '✈';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            background: var(--card);
+            padding: 0 4px;
+            font-size: 13px;
+        }
+        .route-dur { font-size: 11px; color: var(--dim); }
+
+        .fn-row { display: flex; gap: 8px; align-items: center; }
+
+        .fn-input {
+            flex: 1;
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: var(--white);
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color .2s;
+        }
+        .fn-input:focus { outline: none; border-color: var(--blue); }
+        .fn-input::placeholder { color: var(--dim); }
+
+        .btn-track {
+            background: var(--blue);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-track:hover { background: #4a90c0; }
+        .btn-track:disabled { background: var(--dim); cursor: default; }
+
+        .fc-status {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity:1; transform:scale(1); }
+            50%      { opacity:.5; transform:scale(1.3); }
+        }
+
+        /* === Timeline === */
+        .timelines {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .tl-head {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            margin-bottom: 24px;
+        }
+
+        .timeline { position: relative; padding-left: 40px; }
+
+        .tl-line {
+            position: absolute;
+            left: 8px; top: 0; bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .tl-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -36px;
+            top: 12px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--card);
+        }
+
+        .tl-time {
+            min-width: 72px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            padding-top: 8px;
+        }
+
+        .tl-card {
+            flex: 1;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+        }
+
+        .tl-travelers { font-weight: 600; font-size: 14px; }
+        .tl-route     { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+        /* === Crew === */
+        .crew-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .crew-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 14px;
+            text-align: center;
+            transition: transform .2s, box-shadow .2s;
+            cursor: default;
+        }
+        .crew-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        }
+
+        .crew-avatar {
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .crew-name {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .crew-note {
+            width: 100%;
+            margin-top: 10px;
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 8px;
+            color: var(--muted);
+            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            resize: none;
+            display: none;
+            transition: border-color .2s;
+        }
+        .crew-note:focus { outline: none; border-color: var(--blue); }
+        .crew-card:hover .crew-note { display: block; }
+
+        /* === Cars === */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .car-card {
+            background: var(--card);
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+        }
+        .car-card.filled {
+            border-style: solid;
+            border-color: #3a7a5a;
+            text-align: left;
+        }
+
+        .car-icon    { font-size: 42px; margin-bottom: 12px; }
+        .car-title   { font-family: 'Oswald', sans-serif; font-size: 20px; margin-bottom: 8px; }
+        .car-sub     { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+        .car-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .form-input {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: var(--white);
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color .2s;
+            width: 100%;
+        }
+        .form-input:focus { outline: none; border-color: var(--blue); }
+        .form-input::placeholder { color: var(--dim); }
+
+        .btn-green {
+            background: var(--green);
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+        }
+        .btn-green:hover { background: #4a9a70; }
+
+        .btn-primary {
+            background: var(--blue);
+            border: none;
+            border-radius: 8px;
+            padding: 9px 20px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+        .btn-primary:hover { background: #4a90c0; }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 13px;
+            transition: all .2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-outline:hover { color: var(--white); border-color: var(--blue); }
+
+        /* === Settings Modal === */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.75);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 22px;
+            cursor: pointer;
+            width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 6px;
+            transition: all .2s;
+        }
+        .modal-close:hover { background: var(--card2); color: var(--white); }
+
+        .modal-section { margin-bottom: 28px; }
+
+        .modal-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .modal-desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .api-row { display: flex; gap: 8px; }
+
+        .api-status-msg {
+            margin-top: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            display: none;
+        }
+        .api-status-msg.ok  { display: block; background: rgba(58,122,90,.15); color: #5dbb8a; border: 1px solid rgba(58,122,90,.3); }
+        .api-status-msg.err { display: block; background: rgba(224,92,122,.15); color: var(--coral); border: 1px solid rgba(224,92,122,.3); }
+
+        /* === Footer === */
+        footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 40px 24px;
+        }
+        .footer-motto { font-family: 'Dancing Script', cursive; font-size: 30px; color: var(--coral); margin-bottom: 10px; }
+        .footer-sub   { font-size: 13px; color: var(--muted); }
+        .footer-icons { margin-top: 10px; font-size: 18px; color: var(--dim); letter-spacing: 8px; }
+
+        /* === Utility === */
+        .hidden { display: none !important; }
+        .mt4  { margin-top: 4px; }
+        .mt8  { margin-top: 8px; }
+        .mt12 { margin-top: 12px; }
+        .mt16 { margin-top: 16px; }
+
+        /* === Responsive === */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .stat-item { min-width: 50%; }
+            .flights-grid { grid-template-columns: 1fr; }
+            .timelines { grid-template-columns: 1fr; gap: 40px; }
+            .detail-grid, .form-row { grid-template-columns: 1fr; }
+            .crew-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ NAV ══ -->
+<nav>
+    <div class="nav-logo">⛰️ DEN <span>'26</span></div>
+    <ul class="nav-links">
+        <li><a href="#hotels">Hotels</a></li>
+        <li><a href="#flights">Flights</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#crew">Crew</a></li>
+        <li><a href="#cars">Cars</a></li>
+    </ul>
+    <div class="nav-right">
+        <div class="countdown-badge" id="countdown">Loading…</div>
+        <button class="btn-icon" onclick="openSettings()" title="Settings">⚙️</button>
+    </div>
+</nav>
+
+<!-- ══════════════════════════════════════════ HERO ══ -->
+<div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stars"></div>
+
+    <!-- Mountain SVG -->
+    <svg class="hero-mountains" viewBox="0 0 1200 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Far mountains -->
+        <path d="M0 300 L90 190 L180 230 L300 110 L420 200 L540 70 L660 160 L780 50 L900 140 L1020 80 L1140 150 L1200 110 L1200 300 Z" fill="#1a3a5c" opacity="0.55"/>
+        <!-- Snow caps -->
+        <path d="M300 110 L275 155 L325 155 Z" fill="white" opacity="0.25"/>
+        <path d="M540 70 L512 118 L568 118 Z" fill="white" opacity="0.32"/>
+        <path d="M780 50 L752 96 L808 96 Z" fill="white" opacity="0.28"/>
+        <path d="M1020 80 L996 118 L1044 118 Z" fill="white" opacity="0.22"/>
+        <!-- Mid mountains -->
+        <path d="M-20 300 L60 185 L140 220 L230 125 L310 210 L400 95 L490 200 L580 130 L670 210 L760 105 L850 190 L940 85 L1040 175 L1130 115 L1220 165 L1220 300 Z" fill="#0d1e35" opacity="0.85"/>
+        <!-- Foreground ridge -->
+        <path d="M0 300 L0 270 L120 245 L240 260 L380 235 L520 255 L660 240 L800 250 L940 238 L1080 252 L1200 242 L1200 300 Z" fill="#0a1628"/>
+        <!-- Trees -->
+        <g fill="#15382a" opacity="0.9">
+            <polygon points="20,270 38,228 56,270"/>
+            <polygon points="34,270 48,238 62,270"/>
+            <polygon points="68,270 82,242 96,270"/>
+            <polygon points="1104,270 1122,228 1140,270"/>
+            <polygon points="1120,270 1134,240 1148,270"/>
+            <polygon points="1152,270 1164,244 1176,270"/>
+            <polygon points="110,265 125,235 140,265"/>
+            <polygon points="1058,265 1072,238 1086,265"/>
+        </g>
+    </svg>
+
+    <div class="hero-content">
+        <div class="hero-eyebrow">Good People · Great Vibes · Unforgettable Memories</div>
+        <div class="hero-title">DENVER</div>
+        <div class="hero-subtitle">— Colorado —</div>
+        <div class="hero-tagline">· Explore · Elevate ·</div>
+        <div class="hero-chips">
+            <div class="chip">August 2026</div>
+            <div class="chip">12 People</div>
+            <div class="chip">1 Adventure</div>
+            <div class="chip">5,280 ft</div>
+            <div class="chip">Breckenridge</div>
+        </div>
+    </div>
+
+    <div class="scroll-hint">↓</div>
+</div>
+
+<!-- ══════════════════════════════════════════ STATS ══ -->
+<div style="padding: 0 24px;">
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-value" id="stat-days">—</div>
+            <div class="stat-label">Days Away</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Nights</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" style="color:#5dbb8a">8</div>
+            <div class="stat-label">Flights Booked</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" style="color:var(--gold)">4</div>
+            <div class="stat-label">Pending Booking</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">2</div>
+            <div class="stat-label">Car Rentals</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Crew Members</div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════ HOTELS ══ -->
+<div class="page-section" id="hotels">
+    <div class="section-label">Accommodation</div>
+    <div class="section-title">Where We're Staying</div>
+    <div class="section-sub">Residence Inn by Marriott · Breckenridge, CO · Aug 20 – 24, 2026</div>
+
+    <div class="hotels-grid">
+        <!-- Room 1 -->
+        <div class="hotel-card confirmed">
+            <div class="hotel-head">
+                <div>
+                    <div class="hotel-name">2 BR Family Suite — Room 1</div>
+                    <div class="hotel-addr">600 South Ridge St, Breckenridge, CO 80424</div>
+                </div>
+                <div class="badge badge-confirmed">✓ CONFIRMED</div>
+            </div>
+            <div class="hotel-body">
+                <div class="detail-grid">
+                    <div class="dl">
+                        <div class="dt">Confirmation #</div>
+                        <div class="dd">73349140</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Total Charged</div>
+                        <div class="dd price">$1,765.86</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Stay Dates</div>
+                        <div class="dd">Aug 20 – Aug 24</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Occupancy</div>
+                        <div class="dd">1 Room · 6 Adults</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Beds</div>
+                        <div class="dd small">1 King · 2 Queen · Sofa Bed</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Rate Type</div>
+                        <div class="dd small" style="color:var(--coral)">Non-Refundable</div>
+                    </div>
+                </div>
+                <div class="hotel-note">⚠️ Prepay Non-Refundable Non-Changeable · Deposit charged to Visa</div>
+                <div class="perks">
+                    <span class="perk">🛏 King Bed</span>
+                    <span class="perk">🛏🛏 2 Queen Beds</span>
+                    <span class="perk">🛋 Sofa Bed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room 2 -->
+        <div class="hotel-card available">
+            <div class="hotel-head">
+                <div>
+                    <div class="hotel-name">Studio 2Q Port View — Room 2</div>
+                    <div class="hotel-addr">600 South Ridge St, Breckenridge, CO 80424</div>
+                </div>
+                <div class="badge badge-available">AVAILABLE</div>
+            </div>
+            <div class="hotel-body">
+                <div class="detail-grid">
+                    <div class="dl">
+                        <div class="dt">Nightly Rate</div>
+                        <div class="dd price">$211</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Total (incl. fees)</div>
+                        <div class="dd price">$1,137</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Stay Dates</div>
+                        <div class="dd">Aug 20 – Aug 24</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Traveler Rating</div>
+                        <div class="dd">⭐ 8.6 / 10</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Room</div>
+                        <div class="dd small">2 Queen + Double Sofa · 440 sq ft</div>
+                    </div>
+                    <div class="dl">
+                        <div class="dt">Cancel By</div>
+                        <div class="dd green">Aug 16, 2026</div>
+                    </div>
+                </div>
+                <div class="hotel-note" style="color:#5dbb8a">✅ Free cancellation before Aug 16 · $180 due at property</div>
+                <div class="perks">
+                    <span class="perk">🍳 Breakfast Included</span>
+                    <span class="perk">🛏🛏 2 Queen Beds</span>
+                    <span class="perk">🛋 Double Sofa</span>
+                    <span class="perk">📺 32" Smart TV</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════ FLIGHTS ══ -->
+<div class="page-section" id="flights">
+    <div class="section-label">Flight Tracker</div>
+    <div class="section-title">Getting There &amp; Back</div>
+    <div class="section-sub">
+        Aug 20 arrivals · Aug 24 departures · All times are local · Enter flight numbers to enable tracking
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('arr',this)">✈ Arrivals (Aug 20)</button>
+        <button class="tab" onclick="switchTab('dep',this)">✈ Departures (Aug 24)</button>
+        <button class="tab" onclick="switchTab('all',this)">All Flights</button>
+    </div>
+
+    <div id="grid-arr" class="flights-grid"></div>
+    <div id="grid-dep" class="flights-grid hidden"></div>
+    <div id="grid-all" class="flights-grid hidden"></div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════ TIMELINE ══ -->
+<div class="page-section" id="timeline">
+    <div class="section-label">Schedule</div>
+    <div class="section-title">Flight Timeline</div>
+    <div class="section-sub">All times Mountain Time (MT) · Denver International Airport</div>
+
+    <div class="timelines">
+        <div>
+            <div class="tl-head" style="color:var(--blue)">✈ Aug 20 · Arrivals at DEN</div>
+            <div class="timeline" id="tl-arr"><div class="tl-line"></div></div>
+        </div>
+        <div>
+            <div class="tl-head" style="color:var(--coral)">✈ Aug 24 · Departures from DEN</div>
+            <div class="timeline" id="tl-dep"><div class="tl-line"></div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════ CREW ══ -->
+<div class="page-section" id="crew">
+    <div class="section-label">The Squad</div>
+    <div class="section-title">12 People · 1 Adventure</div>
+    <div class="section-sub">
+        <span style="color:#5dbb8a">●</span> 8 Booked &nbsp;·&nbsp;
+        <span style="color:var(--gold)">●</span> 4 Pending booking
+    </div>
+    <div class="crew-grid" id="crew-grid"></div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════ CARS ══ -->
+<div class="page-section" id="cars">
+    <div class="section-label">Transportation</div>
+    <div class="section-title">Car Rentals · DEN Airport</div>
+    <div class="section-sub">2 rental cars · Denver International → Breckenridge (~2 hrs)</div>
+    <div class="cars-grid" id="cars-grid"></div>
+</div>
+
+<!-- ══════════════════════════════════════════ FOOTER ══ -->
+<footer>
+    <div class="footer-motto">Good People · Great Vibes · Unforgettable Memories</div>
+    <div class="footer-sub">Denver / Breckenridge, Colorado · August 2026 · 5,280 ft above the ordinary</div>
+    <div class="footer-icons">✈ ⛰ 🏔</div>
+</footer>
+
+<!-- ══════════════════════════════════════════ SETTINGS MODAL ══ -->
+<div class="modal-overlay" id="modal-settings">
+    <div class="modal">
+        <button class="modal-close" onclick="closeSettings()">✕</button>
+        <div class="modal-title">⚙️ Settings</div>
+
+        <div class="modal-section">
+            <div class="modal-section-title">FlightAware AeroAPI Key</div>
+            <div class="modal-desc">
+                Paste your AeroAPI key below to get <strong style="color:var(--white)">live flight status badges</strong> directly on each card.
+                Get a free key (500 calls/month) at
+                <a href="https://www.flightaware.com/aeroapi/" target="_blank">flightaware.com/aeroapi</a>.<br><br>
+                Without a key, the Track button opens FlightAware.com in a new tab — still works perfectly.
+            </div>
+            <div class="api-row">
+                <input type="password" class="form-input" id="api-key-input" placeholder="fa-XXXXXXXXXXXXXXXXXXXX" style="flex:1;">
+                <button class="btn-primary" onclick="saveApiKey()">Save</button>
+            </div>
+            <div class="api-status-msg" id="api-status-msg"></div>
+            <div class="mt8">
+                <button onclick="clearApiKey()" style="background:none;border:none;color:var(--dim);font-size:12px;cursor:pointer;padding:0;font-family:'Inter',sans-serif;">
+                    Clear saved key
+                </button>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <div class="modal-section-title">How Tracking Works</div>
+            <div class="modal-desc">
+                1. Enter the flight number (e.g. <code>UA1234</code>) on each flight card<br>
+                2. Click <strong style="color:var(--white)">Track</strong> → opens FlightAware with live status, or shows status in-page if you have an API key<br>
+                3. Press <strong style="color:var(--white)">Enter</strong> in the flight number field as a shortcut<br>
+                4. All flight numbers are saved locally in your browser
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <div class="modal-section-title">Data &amp; Privacy</div>
+            <div class="modal-desc">
+                Everything (flight numbers, car details, API key, notes) is stored in your browser's
+                <code>localStorage</code> — nothing is ever sent to any server.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════ SCRIPT ══ -->
+<script>
+'use strict';
+
+// ─────────────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────────────
+const TRIP_DATE = new Date('2026-08-20T00:00:00');
+
+const ARRIVALS = [
+    { traveler:'Tithi',   from:'LGA', to:'DEN', dep:'6:30 AM',  arr:'8:40 AM',  color:'#7c6cd4' },
+    { traveler:'Aadi',    from:'LGA', to:'DEN', dep:'6:30 AM',  arr:'8:40 AM',  color:'#d46c9e' },
+    { traveler:'Ritu',    from:'LGA', to:'DEN', dep:'6:30 AM',  arr:'8:40 AM',  color:'#6c9ed4' },
+    { traveler:'Saurav',  from:'DFW', to:'DEN', dep:'8:00 AM',  arr:'9:00 AM',  color:'#d4916c' },
+    { traveler:'Ani',     from:'SJC', to:'DEN', dep:'6:05 AM',  arr:'9:35 AM',  color:'#6cd4a8' },
+    { traveler:'Raghavi', from:'PHL', to:'DEN', dep:'7:45 AM',  arr:'9:54 AM',  color:'#d4c46c' },
+    { traveler:'Ram',     from:'DTW', to:'DEN', dep:'1:22 PM',  arr:'2:35 PM',  color:'#d46c6c' },
+    { traveler:'Uzma',    from:'PHL', to:'DEN', dep:'12:42 PM', arr:'2:56 PM',  color:'#8cd46c' },
+];
+
+const DEPARTURES = [
+    { traveler:'Tithi',   from:'DEN', to:'LGA', dep:'5:15 PM',  arr:'10:55 PM',  color:'#7c6cd4' },
+    { traveler:'Aadi',    from:'DEN', to:'LGA', dep:'5:15 PM',  arr:'10:55 PM',  color:'#d46c9e' },
+    { traveler:'Ritu',    from:'DEN', to:'LGA', dep:'5:15 PM',  arr:'10:55 PM',  color:'#6c9ed4' },
+    { traveler:'Saurav',  from:'DEN', to:'DFW', dep:'6:50 PM',  arr:'9:40 PM',   color:'#d4916c' },
+    { traveler:'Ram',     from:'DEN', to:'DTW', dep:'6:59 PM',  arr:'11:59 PM',  color:'#d46c6c' },
+    { traveler:'Ani',     from:'DEN', to:'SJC', dep:'8:40 PM',  arr:'10:15 PM',  color:'#6cd4a8' },
+    { traveler:'Uzma',    from:'DEN', to:'PHL', dep:'11:59 PM', arr:'5:38 AM+1', color:'#8cd46c' },
+    { traveler:'Raghavi', from:'DEN', to:'PHL', dep:'11:59 PM', arr:'5:38 AM+1', color:'#d4c46c' },
+];
+
+const CREW = [
+    { name:'Uzma',      status:'booked'  },
+    { name:'Raghavi',   status:'booked'  },
+    { name:'Tithi',     status:'booked'  },
+    { name:'Aadi',      status:'booked'  },
+    { name:'Ritu',      status:'booked'  },
+    { name:'Saurav',    status:'booked'  },
+    { name:'Ani',       status:'booked'  },
+    { name:'Ram',       status:'booked'  },
+    { name:'Oju',       status:'pending' },
+    { name:'Shatakshi', status:'pending' },
+    { name:'Rikin',     status:'pending' },
+    { name:'Yashvi',    status:'pending' },
+];
+
+const AVATAR_COLORS = [
+    ['#3b0764','#a855f7'], ['#7f1d1d','#f87171'], ['#1e3a8a','#60a5fa'],
+    ['#14532d','#4ade80'], ['#7c2d12','#fb923c'], ['#1e1b4b','#818cf8'],
+    ['#134e4a','#2dd4bf'], ['#4c0519','#fb7185'], ['#713f12','#fbbf24'],
+    ['#1a2e05','#a3e635'], ['#0c4a6e','#38bdf8'], ['#2e1065','#c084fc'],
+];
+
+// ─────────────────────────────────────────────────────────
+// PERSISTENCE
+// ─────────────────────────────────────────────────────────
+let flightNums  = JSON.parse(localStorage.getItem('den26_fn')   || '{}');
+let carData     = JSON.parse(localStorage.getItem('den26_cars') || '{}');
+let apiKey      = localStorage.getItem('den26_api')             || '';
+
+function saveFN()   { localStorage.setItem('den26_fn',   JSON.stringify(flightNums)); }
+function saveCars() { localStorage.setItem('den26_cars', JSON.stringify(carData)); }
+
+// ─────────────────────────────────────────────────────────
+// COUNTDOWN
+// ─────────────────────────────────────────────────────────
+function updateCountdown() {
+    const now  = new Date();
+    const diff = TRIP_DATE - now;
+    const el   = document.getElementById('countdown');
+    const stat = document.getElementById('stat-days');
+    if (diff <= 0) {
+        el.textContent = "🏔 WE'RE IN DENVER!";
+        stat.textContent = '0';
+    } else {
+        const days = Math.ceil(diff / 86400000);
+        el.textContent  = `${days} day${days !== 1 ? 's' : ''} to go`;
+        stat.textContent = days;
+    }
+}
+
+// ─────────────────────────────────────────────────────────
+// TIME UTILS
+// ─────────────────────────────────────────────────────────
+function parseMinutes(t) {
+    const clean = t.replace('+1','').trim();
+    const parts = clean.split(' ');
+    const [h, m] = parts[0].split(':').map(Number);
+    let hour = h;
+    if (parts[1] === 'PM' && h !== 12) hour += 12;
+    if (parts[1] === 'AM' && h === 12) hour = 0;
+    return hour * 60 + m;
+}
+
+function duration(dep, arr) {
+    try {
+        let d = parseMinutes(dep), a = parseMinutes(arr);
+        if (a < d) a += 1440;
+        const diff = a - d;
+        return `${Math.floor(diff/60)}h ${diff%60}m`;
+    } catch { return ''; }
+}
+
+// ─────────────────────────────────────────────────────────
+// FLIGHT CARDS
+// ─────────────────────────────────────────────────────────
+function flightKey(type, f) {
+    return `${type}_${f.traveler}_${f.from}_${f.to}`;
+}
+
+function renderFlightCard(type, f) {
+    const key  = flightKey(type, f);
+    const fn   = flightNums[key] || '';
+    const dur  = duration(f.dep, f.arr);
+    const plus = f.arr.includes('+1') ? '<sup style="color:var(--gold-lt);font-size:10px;"> +1d</sup>' : '';
+    const arrClean = f.arr.replace('+1','');
+    const idx  = CREW.findIndex(c => c.name === f.traveler);
+    const [bg, fg] = AVATAR_COLORS[idx >= 0 ? idx % AVATAR_COLORS.length : 0];
+
+    return `
+    <div class="flight-card" id="fc-${key}">
+      <div class="fc-top">
+        <div class="traveler-row">
+          <div class="avatar" style="background:${bg};color:${fg}">${f.traveler[0]}</div>
+          <div>
+            <div class="traveler-name">${f.traveler}</div>
+            <div class="traveler-route">${f.from} → ${f.to}</div>
+          </div>
+        </div>
+        <div class="badge ${fn ? 'badge-confirmed' : 'badge-pending'}" id="badge-${key}">
+          ${fn ? '✓ ' + fn : 'No # yet'}
+        </div>
+      </div>
+
+      <div class="flight-route">
+        <div>
+          <div class="airport">${f.from}</div>
+          <div class="ftime">${f.dep}</div>
+        </div>
+        <div class="route-mid">
+          <div class="route-line"></div>
+          <div class="route-dur">${dur}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="airport">${f.to}</div>
+          <div class="ftime">${arrClean}${plus}</div>
+        </div>
+      </div>
+
+      <div class="fn-row">
+        <input type="text" class="fn-input" id="fn-${key}"
+          value="${fn}" placeholder="Flight # (e.g. UA1234)"
+          oninput="onFnInput('${key}', this.value)"
+          onkeydown="if(event.key==='Enter') trackFlight('${key}')">
+        <button class="btn-track" id="btn-${key}" onclick="trackFlight('${key}')">✈ Track</button>
+      </div>
+
+      <div class="fc-status" id="st-${key}"></div>
+    </div>`;
+}
+
+function onFnInput(key, val) {
+    val = val.trim().toUpperCase();
+    flightNums[key] = val;
+    saveFN();
+    const b = document.getElementById('badge-' + key);
+    if (b) {
+        b.textContent  = val ? '✓ ' + val : 'No # yet';
+        b.className    = 'badge ' + (val ? 'badge-confirmed' : 'badge-pending');
+    }
+}
+
+async function trackFlight(key) {
+    const inp = document.getElementById('fn-' + key);
+    const fn  = (inp && inp.value.trim().toUpperCase()) || flightNums[key];
+    if (!fn) { alert('Enter a flight number first (e.g. UA1234)'); return; }
+
+    if (!apiKey) {
+        window.open(`https://www.flightaware.com/live/flight/${fn}`, '_blank');
+        return;
+    }
+
+    const btn = document.getElementById('btn-' + key);
+    const st  = document.getElementById('st-' + key);
+    if (btn) { btn.disabled = true; btn.textContent = '…'; }
+
+    try {
+        const res = await fetch(`https://aeroapi.flightaware.com/aeroapi/flights/${fn}`, {
+            headers: { 'x-apikey': apiKey }
+        });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        const flt  = (data.flights || [])[0];
+
+        if (!flt) {
+            showStatus(st, `No upcoming data for ${fn}`, 'warn');
+        } else {
+            const s = flt.status || 'Unknown';
+            const delay = flt.departure_delay
+                ? ` · ${Math.round(flt.departure_delay / 60)}m delay`
+                : '';
+            const type =
+                /en.?route|airborne/i.test(s) ? 'ok' :
+                /landed|arrived/i.test(s)      ? 'ok' :
+                /cancel/i.test(s)              ? 'err' : 'info';
+            showStatus(st, s + delay, type, true);
+        }
+    } catch (e) {
+        showStatus(st, 'API error — opening FlightAware…', 'err');
+        window.open(`https://www.flightaware.com/live/flight/${fn}`, '_blank');
+    } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '✈ Track'; }
+    }
+}
+
+function showStatus(el, msg, type, pulse) {
+    const colors = {
+        ok:   { bg:'rgba(58,122,90,.15)',  color:'#5dbb8a',      border:'rgba(58,122,90,.3)' },
+        err:  { bg:'rgba(224,92,122,.15)', color:'var(--coral)',  border:'rgba(224,92,122,.3)' },
+        warn: { bg:'rgba(212,168,75,.15)', color:'var(--gold)',   border:'rgba(212,168,75,.3)' },
+        info: { bg:'rgba(93,160,208,.15)', color:'var(--blue)',   border:'rgba(93,160,208,.3)' },
+    };
+    const c = colors[type] || colors.info;
+    el.style.background = c.bg;
+    el.style.border      = `1px solid ${c.border}`;
+    el.style.color       = c.color;
+    el.style.display     = 'flex';
+    el.innerHTML = pulse
+        ? `<span class="pulse-dot" style="background:${c.color}"></span>${msg}`
+        : msg;
+}
+
+function renderFlightGrids() {
+    const arrH = ARRIVALS.map(f => renderFlightCard('arr', f)).join('');
+    const depH = DEPARTURES.map(f => renderFlightCard('dep', f)).join('');
+    document.getElementById('grid-arr').innerHTML = arrH;
+    document.getElementById('grid-dep').innerHTML = depH;
+    document.getElementById('grid-all').innerHTML = arrH + depH;
+}
+
+// ─────────────────────────────────────────────────────────
+// TABS
+// ─────────────────────────────────────────────────────────
+function switchTab(id, btn) {
+    ['arr','dep','all'].forEach(t => {
+        document.getElementById('grid-' + t).classList.toggle('hidden', t !== id);
+    });
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// ─────────────────────────────────────────────────────────
+// TIMELINE
+// ─────────────────────────────────────────────────────────
+function buildTimeline(flights, elId, dotColor) {
+    const sorted = [...flights].sort((a, b) => parseMinutes(a.dep) - parseMinutes(b.dep));
+
+    // Group travelers sharing same dep+route
+    const groups = [];
+    const seen   = {};
+    sorted.forEach(f => {
+        const gk = f.dep + '_' + f.from + '_' + f.to;
+        if (seen[gk] !== undefined) {
+            groups[seen[gk]].travelers.push(f.traveler);
+        } else {
+            seen[gk] = groups.length;
+            groups.push({ ...f, travelers: [f.traveler] });
+        }
+    });
+
+    const el = document.getElementById(elId);
+    el.innerHTML = '<div class="tl-line"></div>';
+
+    groups.forEach(g => {
+        const item = document.createElement('div');
+        item.className = 'tl-item';
+        const label = elId.includes('arr')
+            ? `from ${g.from} · departs ${g.dep}`
+            : `to ${g.to} · arrives ${g.arr}`;
+        const timeShow = elId.includes('arr') ? g.arr : g.dep;
+        item.innerHTML = `
+          <div class="tl-dot" style="background:${dotColor}"></div>
+          <div class="tl-time">${timeShow}</div>
+          <div class="tl-card">
+            <div class="tl-travelers">${g.travelers.join(', ')}</div>
+            <div class="tl-route">${label}</div>
+          </div>`;
+        el.appendChild(item);
+    });
+}
+
+// ─────────────────────────────────────────────────────────
+// CREW
+// ─────────────────────────────────────────────────────────
+function renderCrew() {
+    document.getElementById('crew-grid').innerHTML = CREW.map((c, i) => {
+        const [bg, fg] = AVATAR_COLORS[i % AVATAR_COLORS.length];
+        const note     = localStorage.getItem(`den26_note_${c.name}`) || '';
+        return `
+        <div class="crew-card">
+          <div class="crew-avatar" style="background:${bg};color:${fg}">${c.name[0]}</div>
+          <div class="crew-name">${c.name}</div>
+          <div class="badge ${c.status === 'booked' ? 'badge-confirmed' : 'badge-pending'}">
+            ${c.status === 'booked' ? '✓ Booked' : '⏳ Pending'}
+          </div>
+          <textarea class="crew-note" rows="2"
+            placeholder="Add a note…"
+            oninput="localStorage.setItem('den26_note_${c.name}',this.value)"
+          >${note}</textarea>
+        </div>`;
+    }).join('');
+}
+
+// ─────────────────────────────────────────────────────────
+// CAR RENTALS
+// ─────────────────────────────────────────────────────────
+function renderCars() {
+    document.getElementById('cars-grid').innerHTML = [1, 2].map(n => carCardHTML(n)).join('');
+}
+
+function carCardHTML(n) {
+    const d = carData[n] || {};
+    const hasSaved = d.company || d.vehicle || d.confirmation || d.pickup;
+
+    if (hasSaved) {
+        return `
+        <div class="car-card filled" id="car-wrap-${n}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+            <div style="font-family:'Oswald',sans-serif;font-size:22px">🚗 Rental Car ${n}</div>
+            <div class="badge badge-confirmed">✓ Saved</div>
+          </div>
+          <div class="detail-grid">
+            <div class="dl"><div class="dt">Company</div><div class="dd">${d.company||'—'}</div></div>
+            <div class="dl"><div class="dt">Vehicle</div><div class="dd">${d.vehicle||'—'}</div></div>
+            <div class="dl"><div class="dt">Confirmation</div><div class="dd">${d.confirmation||'—'}</div></div>
+            <div class="dl"><div class="dt">Pickup</div><div class="dd">${d.pickup||'—'}</div></div>
+          </div>
+          ${d.notes ? `<div class="hotel-note mt12">📝 ${d.notes}</div>` : ''}
+          <button class="btn-outline mt16" onclick="clearCar(${n})">✏️ Edit</button>
+        </div>`;
+    }
+
+    return `
+    <div class="car-card" id="car-wrap-${n}">
+      <div class="car-icon">🚗</div>
+      <div class="car-title">Rental Car ${n}</div>
+      <div class="car-sub">Denver International Airport (DEN)<br>Add booking details once confirmed</div>
+      <div class="car-form hidden" id="car-form-${n}">
+        <div class="form-row">
+          <div class="form-group">
+            <div class="form-label">Rental Company</div>
+            <input class="form-input" id="c${n}-company" placeholder="e.g. Hertz, Enterprise">
+          </div>
+          <div class="form-group">
+            <div class="form-label">Vehicle Type</div>
+            <input class="form-input" id="c${n}-vehicle" placeholder="e.g. SUV, Minivan">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <div class="form-label">Confirmation #</div>
+            <input class="form-input" id="c${n}-confirmation" placeholder="Booking number">
+          </div>
+          <div class="form-group">
+            <div class="form-label">Pickup Time</div>
+            <input class="form-input" id="c${n}-pickup" placeholder="Aug 20 · 3:00 PM MT">
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-label">Notes (driver, capacity, etc.)</div>
+          <input class="form-input" id="c${n}-notes" placeholder="Optional notes">
+        </div>
+        <button class="btn-green" onclick="saveCar(${n})">💾 Save Details</button>
+      </div>
+      <button class="btn-primary" id="car-addbtn-${n}" onclick="toggleCarForm(${n})">+ Add Details</button>
+    </div>`;
+}
+
+function toggleCarForm(n) {
+    const form = document.getElementById(`car-form-${n}`);
+    const btn  = document.getElementById(`car-addbtn-${n}`);
+    if (!form) return;
+    const open = form.classList.contains('hidden');
+    form.classList.toggle('hidden', !open);
+    if (btn) btn.style.display = open ? 'none' : '';
+}
+
+function saveCar(n) {
+    carData[n] = {
+        company:      (document.getElementById(`c${n}-company`)      || {}).value || '',
+        vehicle:      (document.getElementById(`c${n}-vehicle`)       || {}).value || '',
+        confirmation: (document.getElementById(`c${n}-confirmation`)  || {}).value || '',
+        pickup:       (document.getElementById(`c${n}-pickup`)        || {}).value || '',
+        notes:        (document.getElementById(`c${n}-notes`)         || {}).value || '',
+    };
+    saveCars();
+    renderCars();
+}
+
+function clearCar(n) {
+    delete carData[n];
+    saveCars();
+    renderCars();
+}
+
+// ─────────────────────────────────────────────────────────
+// SETTINGS
+// ─────────────────────────────────────────────────────────
+function openSettings() {
+    document.getElementById('modal-settings').classList.add('open');
+    if (apiKey) document.getElementById('api-key-input').value = apiKey;
+}
+
+function closeSettings() {
+    document.getElementById('modal-settings').classList.remove('open');
+}
+
+function saveApiKey() {
+    const val = document.getElementById('api-key-input').value.trim();
+    const msg = document.getElementById('api-status-msg');
+    if (!val) {
+        msg.textContent = 'Please enter an API key.';
+        msg.className   = 'api-status-msg err';
+        return;
+    }
+    apiKey = val;
+    localStorage.setItem('den26_api', apiKey);
+    msg.textContent = '✓ API key saved! Track buttons will now show live status in-page.';
+    msg.className   = 'api-status-msg ok';
+}
+
+function clearApiKey() {
+    apiKey = '';
+    localStorage.removeItem('den26_api');
+    document.getElementById('api-key-input').value = '';
+    const msg = document.getElementById('api-status-msg');
+    msg.textContent = 'Key cleared. Track buttons will open FlightAware.';
+    msg.className   = 'api-status-msg err';
+}
+
+document.getElementById('modal-settings').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeSettings();
+});
+
+// ─────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+renderFlightGrids();
+buildTimeline(ARRIVALS,   'tl-arr', 'var(--blue)');
+buildTimeline(DEPARTURES, 'tl-dep', 'var(--coral)');
+renderCrew();
+renderCars();
+</script>
+</body>
+</html>
